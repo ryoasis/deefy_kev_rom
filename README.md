@@ -6,9 +6,9 @@ Application en ligne : https://webetu.iutnc.univ-lorraine.fr/www/e40022u/deefy/i
 
 ## Installation
 
-1. Importer `deefy.sql` dans la base MySQL (phpMyAdmin > Importer).
+1. Importer `base_donnee_creation.sql` dans la base MySQL/mariadb (phpMyAdmin > Importer).
 2. Créer `config/db.ini` en suivant `config/db.ini.md` et renseigner les identifiants de la base.
-3. Donner les droits d'écriture au serveur web sur le dossier `audio/` (upload des fichiers mp3).
+3. Donner les droits d'écriture au serveur web sur le dossier `audio/` (upload des fichiers mp3) au cas où un bug d'accès apparaisse (souvent sur Linux).
 
 ## Tableau de bord
 
@@ -28,4 +28,4 @@ Application en ligne : https://webetu.iutnc.univ-lorraine.fr/www/e40022u/deefy/i
 - Requêtes SQL préparées (PDO) contre l'injection SQL.
 - Données saisies filtrées avec `filter_var()` contre l'injection XSS.
 - Upload limité aux fichiers `.mp3` de type `audio/mpeg`, renommés avec `uniqid()`.
-- Fichier de configuration BD hors dépôt git.
+- Fichier de configuration BD `db.ini` hors dépôt git.
