@@ -2,7 +2,7 @@
 
 Binôme : PASHO Kevin — FANARA Romain
 
-Application en ligne : https://webetu.iutnc.univ-lorraine.fr/www/e40022u/deefy/index.php
+Application en ligne : https://webetu.iutnc.univ-lorraine.fr/www/e40022u/deefy/deefy/index.php
 
 ## Installation
 
