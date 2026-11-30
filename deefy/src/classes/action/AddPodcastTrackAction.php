@@ -8,21 +8,25 @@ use iutnc\deefy\repository\DeefyRepository;
 
 class AddPodcastTrackAction extends Action
 {
+    private const TAILLE_MAX = 10 * 1024 * 1024;
+
     protected function executeGet(): string
     {
         if (!isset($_SESSION['playlist'])) {
             return "<p>Aucune playlist courante. <a href=\"?action=my-playlists\">Choisir une playlist</a></p>";
         }
+        $max = self::TAILLE_MAX;
         return <<<HTML
         <h2>Ajouter une piste</h2>
         <form method="post" action="?action=add-track" enctype="multipart/form-data">
+            <input type="hidden" name="MAX_FILE_SIZE" value="$max">
             <label for="titre">Titre</label>
             <input type="text" id="titre" name="titre" maxlength="100" required>
             <label for="auteur">Auteur</label>
             <input type="text" id="auteur" name="auteur" maxlength="100" required>
             <label for="duree">Durée (secondes)</label>
             <input type="number" id="duree" name="duree" min="0" required>
-            <label for="userfile">Fichier audio (.mp3)</label>
+            <label for="userfile">Fichier audio (.mp3, 10 Mo maximum)</label>
             <input type="file" id="userfile" name="userfile" accept=".mp3,audio/mpeg">
             <button type="submit">Ajouter</button>
         </form>
@@ -42,8 +46,9 @@ class AddPodcastTrackAction extends Action
         }
         $fichier = '';
         if (isset($_FILES['userfile']) && $_FILES['userfile']['error'] !== UPLOAD_ERR_NO_FILE) {
-            if (in_array($_FILES['userfile']['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
-                return "<p>Fichier trop volumineux.</p>" . $this->executeGet();
+            if (in_array($_FILES['userfile']['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
+                || $_FILES['userfile']['size'] > self::TAILLE_MAX) {
+                return "<p>Fichier trop volumineux : 10 Mo maximum.</p>" . $this->executeGet();
             }
             $fichier = $this->upload();
             if ($fichier === null) {
