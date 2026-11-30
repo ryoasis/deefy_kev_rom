@@ -27,7 +27,7 @@ class AddPodcastTrackAction extends Action
             <label for="duree">Durée (secondes)</label>
             <input type="number" id="duree" name="duree" min="0" required>
             <label for="userfile">Fichier audio (.mp3, 10 Mo maximum)</label>
-            <input type="file" id="userfile" name="userfile" accept=".mp3,audio/mpeg">
+            <input type="file" id="userfile" name="userfile" accept=".mp3,audio/mpeg,audio/mp3,audio/mp4">
             <button type="submit">Ajouter</button>
         </form>
         HTML;
@@ -52,7 +52,7 @@ class AddPodcastTrackAction extends Action
             }
             $fichier = $this->upload();
             if ($fichier === null) {
-                return "<p>Fichier refusé : seuls les fichiers .mp3 sont acceptés.</p>" . $this->executeGet();
+                return "<p>Fichier refusé : seuls les fichiers MP3 sont acceptés.</p>" . $this->executeGet();
             }
         }
         $repo = DeefyRepository::getInstance();

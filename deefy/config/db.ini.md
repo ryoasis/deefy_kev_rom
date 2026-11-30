@@ -14,3 +14,10 @@ host = "db"
 dbname = "db"
 user = ""
 password = ""
+
+## Pour une utilisation sur webetu, utiliser en 'localhost' avec login phpmyadmin
+
+host = "localhost"
+dbname = "eXXXXXu"
+user = "eXXXXXu"
+password = ""
