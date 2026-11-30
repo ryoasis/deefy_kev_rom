@@ -12,15 +12,16 @@ Application en ligne : https://webetu.iutnc.univ-lorraine.fr/www/e40022u/deefy/i
 
 ## Tableau de bord
 
-|   N°  | Fonctionnalité                                          | Action / Fichiers               | Répatition |\
-|   1   | Mes playlists                                           | `?action=my-playlists`          |   Romain   |\
-|   2   | Afficher une playlist *(devient la playlist courante)   | `?action=display-playlist&id=N` |   Kevin    |\
-|   3   | Ajouter une piste à la playlist courante                | `?action=add-track`             |   Romain   |\
-| 3 bis | Upload du fichier MP3 de la piste                       | `?action=add-track`             |   Kevin    |\
-|   4   | Créer une playlist vide                                 | `?action=add-playlist`          |   Romain   |\
-|   5   | Afficher la playlist courante                           | `?action=playlist`              |   Kevin    |\
-|   +   | Modèle, autoloader, dispatcher, actions, menu           | `src/`, `index.php`             |   Kevin    |\
-|   +   | Script SQL, repository, mise en page                    | `deefy.sql`, `DeefyRepository`  |   Romain   |\
+| N°        | Fonctionnalité | Action / Fichiers | Répartition |
+|:----------| :--- | :--- | :---: |
+| **1**     | Mes playlists | `?action=my-playlists` | Romain |
+| **2**     | Afficher une playlist *(devient la playlist courante)* | `?action=display-playlist&id=N` | Kevin |
+| **3**     | Ajouter une piste à la playlist courante | `?action=add-track` | Romain |
+| **3 bis** | Upload du fichier MP3 de la piste | `?action=add-track` | Kevin |
+| **4**     | Créer une playlist vide | `?action=add-playlist` | Romain |
+| **5**     | Afficher la playlist courante | `?action=playlist` | Kevin |
+| **+**     | Modèle, autoloader, dispatcher, actions, menu | `src/`, `index.php` | Kevin |
+| **+**     | Script SQL, repository, mise en page | `deefy.sql`, `DeefyRepository` | Romain |
 
 ## Sécurité
 
