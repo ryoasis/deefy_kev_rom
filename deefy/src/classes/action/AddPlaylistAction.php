@@ -22,7 +22,7 @@ class AddPlaylistAction extends Action
 
     protected function executePost(): string
     {
-        $nom = trim($_POST['nom'] ?? '');
+        $nom = trim(filter_var($_POST['nom'] ?? '', FILTER_SANITIZE_SPECIAL_CHARS));
         if ($nom === '') {
             return '<p>Le nom de la playlist est obligatoire.</p>' . $this->executeGet();
         }

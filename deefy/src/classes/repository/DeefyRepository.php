@@ -35,8 +35,8 @@ class DeefyRepository
         }
 
         self::$config = [
-            'dsn' => "{$conf['driver']}:host={$conf['host']};dbname={$conf['database']};charset=utf8",
-            'user' => $conf['username'],
+            'dsn' => "mysql:host={$conf['host']};dbname={$conf['dbname']};charset=utf8",
+            'user' => $conf['user'],
             'pass' => $conf['password'],
         ];
     }

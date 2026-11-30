@@ -34,8 +34,8 @@ class AddPodcastTrackAction extends Action
             return $this->executeGet();
         }
 
-        $titre = trim($_POST['titre'] ?? '');
-        $auteur = trim($_POST['auteur'] ?? '');
+        $titre = trim(filter_var($_POST['titre'] ?? '', FILTER_SANITIZE_SPECIAL_CHARS));
+        $auteur = trim(filter_var($_POST['auteur'] ?? '', FILTER_SANITIZE_SPECIAL_CHARS));
         $duree = filter_var($_POST['duree'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
 
         if ($titre === '' || $auteur === '' || $duree === false) {

@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/src/loader/ClassLoader.php';
-$loader = new \loader\ClassLoader('iutnc\\deefy', __DIR__ . '/src/classes');
-$loader->register();
 
 use iutnc\deefy\action\AddPlaylistAction;
+use iutnc\deefy\action\AddPodcastTrackAction;
 use iutnc\deefy\action\DefaultAction;
 use iutnc\deefy\action\DisplayPlaylistAction;
+use iutnc\deefy\action\DisplayPlaylistByIdAction;
 use iutnc\deefy\action\MyPlaylistsAction;
 use iutnc\deefy\dispatch\Dispatcher;
 use iutnc\deefy\repository\DeefyRepository;
+
+$loader = new \loader\ClassLoader('iutnc\\deefy', __DIR__ . '/src/classes');
+$loader->register();
 
 session_start();
 
