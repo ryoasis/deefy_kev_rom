@@ -6,7 +6,7 @@ Application en ligne : https://webetu.iutnc.univ-lorraine.fr/www/e40022u/deefy/i
 
 ## Installation
 
-1. Importer `base_donnee_creation.sql` dans la base MySQL/mariadb (phpMyAdmin > Importer).
+1. Importer `deefy.sql` dans la base MySQL/mariadb (phpMyAdmin > Importer).
 2. Créer `config/db.ini` en suivant `config/db.ini.md` et renseigner les identifiants de la base.
 3. Donner les droits d'écriture au serveur web sur le dossier `audio/` (upload des fichiers mp3) au cas où un bug d'accès apparaisse (souvent sur Linux).
 
