@@ -42,20 +42,22 @@ class Dispatcher
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Deefy</title>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
         </head>
         <body>
-            <header>
-                <h1><a href="?action=default">Deefy</a></h1>
+            <header class="container">
                 <nav>
                     <ul>
-                        <li><a href="?action=default">Accueil</a></li>
+                        <li><strong><a href="?action=default">Deefy</a></strong></li>
+                    </ul>
+                    <ul>
                         <li><a href="?action=my-playlists">Mes playlists</a></li>
                         <li><a href="?action=add-playlist">Créer une playlist</a></li>
                         <li><a href="?action=playlist">Playlist courante</a></li>
                     </ul>
                 </nav>
             </header>
-            <main>
+            <main class="container">
         $html
             </main>
         </body>
